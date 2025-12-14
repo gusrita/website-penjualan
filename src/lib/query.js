@@ -2,7 +2,7 @@
 import prisma from "./prisma";
 import { slugify } from "./utils";
 
-export async function getDestination({
+export async function getProduk({
    search,
    limit = 6,
    kategori,
@@ -19,7 +19,7 @@ export async function getDestination({
                  OR: [
                     { nama: { contains: search, mode: "insensitive" } },
                     { deskripsi: { contains: search, mode: "insensitive" } },
-                    { alamat: { contains: search, mode: "insensitive" } },
+                    { kode: { contains: search, mode: "insensitive" } },
                  ],
               }
             : {},
@@ -33,32 +33,25 @@ export async function getDestination({
       ],
    };
 
-   // Hapus array kosong
-   where.AND = where.AND.filter(
-      (condition) => Object.keys(condition).length > 0
-   );
-   if (where.AND.length === 0) delete where.AND;
-
    // Validasi sort field
    const validSortFields = ["createdAt", "updatedAt", "nama", "view"];
    const orderField = validSortFields.includes(sortBy) ? sortBy : "createdAt";
    const orderDirection = sortOrder.toLowerCase() === "asc" ? "asc" : "desc";
 
    const [data, total] = await prisma.$transaction([
-      prisma.destinasi.findMany({
+      prisma.produk.findMany({
          take: limit,
          skip: skip,
          where: where,
          include: {
             kategori: { select: { nama: true, slug: true } },
             images: { select: { imageUrl: true } },
-            reviews: true,
          },
          orderBy: {
             [orderField]: orderDirection,
          },
       }),
-      prisma.destinasi.count({ where: where }),
+      prisma.produk.count({ where: where }),
    ]);
 
    return {
@@ -77,45 +70,51 @@ export async function getDestination({
       },
    };
 }
-export async function getDestinationById(id, type) {
-   const data = await prisma.destinasi.findUnique({
+export async function getProdukById(id) {
+   const data = await prisma.produk.findUnique({
       where: { id },
       include: {
          kategori: { select: { nama: true, slug: true } },
+         satuan: { select: { nama: true, id: true } },
          images: { select: { imageUrl: true, fileId: true } },
-         reviews: true,
       },
    });
-
-   if (type == "add-view") {
-      await addView(id);
-   }
 
    return data;
 }
 
-export async function addView(id) {
-   return await prisma.destinasi.update({
-      where: { id },
-      data: {
-         view: {
-            increment: 1,
+export async function getMostPopuler() {
+   const mostPopularProducts = await prisma.detailTransaksi.groupBy({
+      by: ["produkId"],
+      _sum: {
+         kuantitas: true,
+      },
+      orderBy: {
+         _sum: {
+            kuantitas: "desc",
+         },
+      },
+      take: 10,
+      where: {
+         produkId: {
+            not: null,
          },
       },
    });
-}
 
-export async function getMostPopuler() {
-   const data = await prisma.destinasi.findMany({
-      orderBy: { view: "desc" },
+   const produkIds = mostPopularProducts.map((p) => p?.produkId);
+
+   const products = await prisma.produk.findMany({
+      where: {
+         id: { in: produkIds },
+      },
       include: {
          images: true,
          kategori: true,
       },
-      take: 6,
    });
 
-   return { data };
+   return { data: products };
 }
 
 export async function getCategories({
@@ -124,10 +123,10 @@ export async function getCategories({
    limit,
    page,
    search,
-   includeDestinations = false,
+   includeProduk = false,
 }) {
    // Validasi dan mapping field untuk orderBy
-   const validSortFields = ["nama", "createdAt", "updatedAt", "destinasiCount"];
+   const validSortFields = ["nama", "createdAt", "updatedAt", "produkCount"];
    const orderField = validSortFields.includes(sortBy) ? sortBy : "nama";
    const orderDirection = sortOrder.toLowerCase() === "asc" ? "asc" : "desc";
 
@@ -152,14 +151,14 @@ export async function getCategories({
       updatedAt: true,
       _count: {
          select: {
-            destinasi: true,
+            produk: true,
          },
       },
    };
 
-   // Jika ingin include destinasi detail
-   if (includeDestinations) {
-      selectConfig.destinasi = {
+   // Jika ingin include produk detail
+   if (includeProduk) {
+      selectConfig.produk = {
          select: {
             id: true,
             nama: true,
@@ -186,9 +185,9 @@ export async function getCategories({
             where: where,
             select: selectConfig,
             orderBy:
-               orderField === "destinasiCount"
+               orderField === "produkCount"
                   ? {
-                       destinasi: {
+                       produk: {
                           _count: orderDirection,
                        },
                     }
@@ -199,12 +198,12 @@ export async function getCategories({
          prisma.kategori.count({ where: where }),
       ]);
 
-      // Jika sorting by destinasiCount, sort manual
+      // Jika sorting by produkCount, sort manual
       let sortedData = data;
-      if (orderField === "destinasiCount") {
+      if (orderField === "produkCount") {
          sortedData = data.sort((a, b) => {
-            const countA = a._count.destinasi;
-            const countB = b._count.destinasi;
+            const countA = a._count.produk;
+            const countB = b._count.produk;
             return orderDirection === "asc" ? countA - countB : countB - countA;
          });
       }
@@ -230,9 +229,9 @@ export async function getCategories({
       where: where,
       select: selectConfig,
       orderBy:
-         orderField === "destinasiCount"
+         orderField === "produkCount"
             ? {
-                 destinasi: {
+                 produk: {
                     _count: orderDirection,
                  },
               }
@@ -241,11 +240,11 @@ export async function getCategories({
               },
    });
 
-   // Jika sorting by destinasiCount, sort manual
-   if (orderField === "destinasiCount") {
+   // Jika sorting by produkCount, sort manual
+   if (orderField === "produkCount") {
       const sortedData = data.sort((a, b) => {
-         const countA = a._count.destinasi;
-         const countB = b._count.destinasi;
+         const countA = a._count.produk;
+         const countB = b._count.produk;
          return orderDirection === "asc" ? countA - countB : countB - countA;
       });
 
@@ -270,6 +269,10 @@ export async function getCategories({
       },
    };
 }
+export async function getSatuan() {
+   const data = await prisma.satuan.findMany({});
+   return { data };
+}
 
 export async function createCategory(value) {
    return await prisma.kategori.create({
@@ -278,6 +281,15 @@ export async function createCategory(value) {
          id: true,
          nama: true,
          slug: true,
+      },
+   });
+}
+export async function createSatuan(value) {
+   return await prisma.satuan.create({
+      data: { nama: value },
+      select: {
+         id: true,
+         nama: true,
       },
    });
 }

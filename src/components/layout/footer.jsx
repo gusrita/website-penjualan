@@ -27,7 +27,7 @@ export default function Footer() {
                      </div>
                   </div>
                   <p className="text-gray-300 mb-6 leading-relaxed">
-                     Jelajahi keindahan Riau. Temukan destinasi tersembunyi dan
+                     Jelajahi keindahan Riau. Temukan produk tersembunyi dan
                      pengalaman tak terlupakan.
                   </p>
                   <div className="flex gap-3">
@@ -68,15 +68,15 @@ export default function Footer() {
                {/* Links Columns */}
                {[
                   {
-                     title: "Destinasi",
+                     title: "Produk",
                      links: [
-                        { label: "Pantai", href: "/destinasi?kategori=pantai" },
-                        { label: "Gunung", href: "/destinasi?kategori=gunung" },
-                        { label: "Danau", href: "/destinasi?kategori=danau" },
-                        { label: "Kota Tua", href: "/destinasi?kategori=kota" },
+                        { label: "Pantai", href: "/produk?kategori=pantai" },
+                        { label: "Gunung", href: "/produk?kategori=gunung" },
+                        { label: "Danau", href: "/produk?kategori=danau" },
+                        { label: "Kota Tua", href: "/produk?kategori=kota" },
                         {
                            label: "Air Terjun",
-                           href: "/destinasi?kategori=air-terjun",
+                           href: "/produk?kategori=air-terjun",
                         },
                      ],
                   },

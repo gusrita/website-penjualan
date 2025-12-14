@@ -1,9 +1,9 @@
-import { getDestination } from "@/lib/query";
-import { MapPin, Star } from "lucide-react";
+import { getProduk } from "@/lib/query";
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 
-export async function Destination({ kategoriSlug }) {
-   const { data = [] } = await getDestination({
+export async function Produk({ kategoriSlug }) {
+   const { data = [] } = await getProduk({
       kategori: kategoriSlug,
       limit: 6,
    });
@@ -12,20 +12,21 @@ export async function Destination({ kategoriSlug }) {
 
    return (
       <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-         {data.map((destinasi) => {
+         {data.map((produk) => {
             return (
                <Link
-                  key={destinasi.id}
-                  href={`/destinasi/${destinasi.id}/preview`}
+                  key={produk.id}
+                  href={`/produk/${produk.id}/preview`}
                   className="group"
                >
                   <div className="bg-card rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
                      {/* Image */}
                      <div className="relative h-48 bg-gray-200">
-                        {destinasi.images?.[0]?.imageUrl ? (
+                        {produk.images?.[0]?.imageUrl ? (
+                           // eslint-disable-next-line @next/next/no-img-element
                            <img
-                              src={destinasi.images[0].imageUrl}
-                              alt={destinasi.nama}
+                              src={produk.images[0].imageUrl}
+                              alt={produk.nama}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                            />
                         ) : (
@@ -38,12 +39,12 @@ export async function Destination({ kategoriSlug }) {
                      {/* Content */}
                      <div className="p-4">
                         <h3 className="font-bold mb-2 group-hover:text-primary">
-                           {destinasi.nama}
+                           {produk.nama}
                         </h3>
 
                         <div className="flex items-center text-foreground/60 text-xs mb-3">
                            <MapPin className="w-4 h-4 mr-1" />
-                           <span className="truncate">{destinasi.alamat}</span>
+                           <span className="truncate">{produk.alamat}</span>
                         </div>
                      </div>
                   </div>

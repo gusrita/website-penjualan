@@ -1,20 +1,20 @@
-import { EditDestinasi } from "@/components/button/form-destinasi";
+import { EditProduk } from "@/components/button/form-produk";
 import MapEmbed from "@/components/map";
-import { getDestination, getDestinationById } from "@/lib/query";
+import { getProduk, getProdukById } from "@/lib/query";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getDestinationMetadata } from "@/lib/metadata";
+import { getProdukMetadata } from "@/lib/metadata";
 import FormKomentar from "./form-komentar";
 import { format } from "date-fns";
 
 export async function generateMetadata({ params }) {
    const { id } = await params;
-   return await getDestinationMetadata(id);
+   return await getProdukMetadata(id);
 }
 
 export async function generateStaticParams() {
-   const res = await getDestination({ limit: 10 });
+   const res = await getProduk({ limit: 10 });
    const { data = [] } = res;
    return data.map((dt) => ({
       id: dt.id.toString(),
@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 
 export default async function Page({ params }) {
    const { id } = await params;
-   const data = await getDestinationById(id, "add-view");
+   const data = await getProdukById(id, "add-view");
 
    if (!data) {
       notFound();
@@ -72,7 +72,7 @@ export default async function Page({ params }) {
                   </div>
                )}
             </div>
-            <EditDestinasi id={data.id} />
+            <EditProduk id={data.id} />
          </div>
 
          {/* Gallery Section */}
@@ -199,7 +199,7 @@ export default async function Page({ params }) {
                </section>
                <section className="space-y-4">
                   <div className="grid grid-cols-2 gap-6">
-                     <FormKomentar destinasiId={data?.id} />
+                     <FormKomentar produkId={data?.id} />
                      <div className="space-y-4">
                         <h1 className="text-xl">Komentar</h1>
                         <div className="space-y-2">
@@ -220,7 +220,7 @@ export default async function Page({ params }) {
                                       </div>
                                    </div>
                                 ))
-                              : "Belum ada komentar terkait destinasi ini"}
+                              : "Belum ada komentar terkait produk ini"}
                         </div>
                      </div>
                   </div>

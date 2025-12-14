@@ -1,5 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
-import { getDestinationById, getCategories } from "@/lib/query";
+import { getProdukById, getCategories, getSatuan } from "@/lib/query";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Form from "./form";
@@ -9,7 +9,7 @@ import { withMetadata } from "@/lib/metadata";
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
 
-export const generateMetadata = withMetadata("Form Destinasi");
+export const generateMetadata = withMetadata("Form Produk");
 
 export default async function Page({ params }) {
    const { id } = await params;
@@ -26,8 +26,9 @@ export default async function Page({ params }) {
       );
    }
 
-   const data = await getDestinationById(id);
+   const data = await getProdukById(id);
    const queryCategory = await getCategories({ limit: 100 });
+   const querySatuan = await getSatuan({ limit: 100 });
 
    // kalau edit dan tidak ada data...
    if (id != "new" && !data) {
@@ -37,11 +38,15 @@ export default async function Page({ params }) {
    return (
       <div className="w-full mx-auto max-w-6xl space-y-6 p-4">
          <h1 className="text-xl font-semibold">
-            {id == "new" ? "Tambah" : "Edit"} Destinasi
+            {id == "new" ? "Tambah" : "Edit"} Produk
          </h1>
 
          <div className="space-y-2">
-            <Form data={data} categories={queryCategory?.data} />
+            <Form
+               data={data}
+               categories={queryCategory?.data}
+               satuan={querySatuan?.data}
+            />
          </div>
       </div>
    );

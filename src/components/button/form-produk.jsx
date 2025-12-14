@@ -5,26 +5,26 @@ import { Button, buttonVariants } from "../ui/button";
 import Link from "next/link";
 import { PencilIcon, TrashIcon } from "lucide-react";
 
-export function TambahDestinasi() {
+export function TambahProduk() {
    const { isLoggedIn } = useAuthStore();
 
    if (!isLoggedIn) return null;
 
    return (
-      <Link href="/destinasi/new/form" className={buttonVariants()}>
+      <Link href="/produk/new/form" className={buttonVariants()}>
          Tambah
       </Link>
    );
 }
 
-export function EditDestinasi({ id }) {
+export function EditProduk({ id }) {
    const { isLoggedIn } = useAuthStore();
 
    if (!isLoggedIn) return null;
 
    return (
       <Link
-         href={`/destinasi/${id}/form`}
+         href={`/produk/${id}/form`}
          className={buttonVariants({ variant: "outline", size: "icon" })}
       >
          <PencilIcon className="size-4" />
@@ -32,7 +32,7 @@ export function EditDestinasi({ id }) {
    );
 }
 
-export function HapusDestinasi() {
+export function HapusProduk() {
    const { isLoggedIn } = useAuthStore();
 
    if (!isLoggedIn) return null;

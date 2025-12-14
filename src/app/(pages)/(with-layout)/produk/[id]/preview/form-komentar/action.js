@@ -11,18 +11,18 @@ export async function action(formData) {
       return errorResponse(parsed.error.flatten().fieldErrors);
    }
 
-   const { destinasiId, ...input } = parsed.data;
+   const { produkId, ...input } = parsed.data;
 
    const data = await prisma.review.create({
       data: {
          ...input,
-         destinasi: {
-            connect: { id: destinasiId },
+         produk: {
+            connect: { id: produkId },
          },
       },
    });
 
-   revalidatePath(`/destinasi/${destinasiId}/preview`);
+   revalidatePath(`/produk/${produkId}/preview`);
 
    return successResponse(data);
 }

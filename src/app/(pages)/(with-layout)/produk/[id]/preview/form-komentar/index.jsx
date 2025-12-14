@@ -5,8 +5,8 @@ import { useState } from "react";
 import { InputText, InputTextarea } from "@/components/input";
 import { toastAlert } from "@/lib/utils";
 
-export default function FormKomentar({ destinasiId }) {
-   const [form, setForm] = useState({ destinasiId });
+export default function FormKomentar({ produkId }) {
+   const [form, setForm] = useState({ produkId });
    const [errors, setErrors] = useState({});
    const [loading, setLoading] = useState(false);
    return (
@@ -53,7 +53,7 @@ export default function FormKomentar({ destinasiId }) {
       }
 
       toastAlert("success", "Komentar berhasil dikirim");
-      setForm({ destinasiId });
+      setForm({ produkId });
       setErrors({});
       setLoading(false);
    }

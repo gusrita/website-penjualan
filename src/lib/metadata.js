@@ -1,6 +1,6 @@
 import { BASE_URL, SITE_DESCRIPTION, SITE_NAME } from "./env";
 import prisma from "./prisma";
-import { getDestinationById } from "./query";
+import { getProdukById } from "./query";
 
 export function withMetadata(pageTitle) {
    return async function generateMetadata({ params }, parent) {
@@ -59,12 +59,12 @@ export async function getSiteMetadata() {
    };
 }
 
-export async function getDestinationMetadata(id) {
-   const data = await getDestinationById(id);
+export async function getProdukMetadata(id) {
+   const data = await getProdukById(id);
 
    if (!data) {
       return {
-         title: "Destinasi tidak ditemukan",
+         title: "Produk tidak ditemukan",
          description: "Halaman ini tidak tersedia",
       };
    }
@@ -83,7 +83,7 @@ export async function getDestinationMetadata(id) {
          description,
          type: "website",
          siteName,
-         url: `${siteUrl}/destinasi/${data.id}`,
+         url: `${siteUrl}/produk/${data.id}`,
          images: [
             {
                url: imageUrl,
@@ -99,6 +99,6 @@ export async function getDestinationMetadata(id) {
          description,
          images: [imageUrl],
       },
-      canonical: `${siteUrl}/destinasi/${data.id}`,
+      canonical: `${siteUrl}/produk/${data.id}`,
    };
 }

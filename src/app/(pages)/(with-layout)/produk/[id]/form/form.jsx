@@ -4,24 +4,16 @@ import { action } from "./action";
 import { InputText, InputTextarea } from "@/components/input";
 import { useEffect, useState } from "react";
 import OptionsSelect from "@/components/options/select";
-import { createCategory } from "@/lib/query";
+import { createCategory, createSatuan } from "@/lib/query";
 import { useNavigate } from "@/hooks/use-navigate";
 import { toastAlert } from "@/lib/utils";
 import ImageUpload from "@/components/image/upload";
 import { Loader2 } from "lucide-react";
 import { LoaderSpinner } from "@/components/loader";
 
-export default function Form({ data, categories = [] }) {
+export default function Form({ data, categories = [], satuan = [] }) {
    // Format images dengan { imageUrl, fileId }
-   const [form, setForm] = useState({
-      ...data,
-      kategori: data?.kategori?.slug,
-      images:
-         data?.images?.map((img) => ({
-            imageUrl: img.imageUrl,
-            fileId: img.fileId,
-         })) || [],
-   });
+   const [form, setForm] = useState({});
 
    const [errors, setErrors] = useState({});
    const [loading, setLoading] = useState(false);
@@ -36,16 +28,31 @@ export default function Form({ data, categories = [] }) {
          kategori: category?.slug,
       }));
    };
+   const handleCreateSatuan = async (value) => {
+      const data = await createSatuan(value);
+      satuan.push(data);
+      setForm((prev) => ({
+         ...prev,
+         satuan: data?.id,
+      }));
+   };
 
    const categoryOptions = categories.map((cat) => ({
       value: cat.slug,
       label: cat.nama,
+   }));
+   const satuanOptions = satuan.map((sat) => ({
+      value: sat.id,
+      label: sat.nama,
    }));
 
    useEffect(() => {
       setForm({
          ...data,
          kategori: data?.kategori?.slug || "",
+         satuan: data?.satuan?.id || "",
+         harga: data?.harga?.toString(),
+         stock: data?.stock?.toString(),
          images:
             data?.images?.map((img) => ({
                imageUrl: img.imageUrl,
@@ -65,7 +72,7 @@ export default function Form({ data, categories = [] }) {
       });
    };
 
-   const images = form.images.map((dt) => dt.fileId);
+   const images = form?.images?.map((dt) => dt.fileId);
 
    // Cleanup images when form is cancelled
    const handleCancel = async () => {
@@ -88,8 +95,10 @@ export default function Form({ data, categories = [] }) {
          }
       }
 
-      navigate("/destinasi");
+      navigate("/produk");
    };
+
+   console.log({ data, form });
 
    return (
       <form onSubmit={handleSubmit} className="space-y-6 relative">
@@ -98,7 +107,7 @@ export default function Form({ data, categories = [] }) {
          <div className="grid md:grid-cols-2 gap-4">
             <ImageUpload
                name="images"
-               label="Destinasi Images"
+               label="Gambar Produk"
                value={form?.images || []}
                setValue={handleSetImages}
                multiple
@@ -107,9 +116,16 @@ export default function Form({ data, categories = [] }) {
             />
             <div className="space-y-4">
                <InputText
-                  label="Nama Destinasi"
+                  label="Nama Produk"
                   name="nama"
                   value={form?.nama}
+                  setValue={setForm}
+                  errors={errors}
+               />
+               <InputText
+                  label="Kode Produk"
+                  name="kode"
+                  value={form?.kode}
                   setValue={setForm}
                   errors={errors}
                />
@@ -118,6 +134,16 @@ export default function Form({ data, categories = [] }) {
                   name="deskripsi"
                   value={form?.deskripsi}
                   setValue={setForm}
+                  errors={errors}
+               />
+               <OptionsSelect
+                  name="satuan"
+                  label="Satuan"
+                  placeholder="Pilih atau buat satuan..."
+                  value={form?.satuan}
+                  setValue={setForm}
+                  options={satuanOptions}
+                  onCreateOption={handleCreateSatuan}
                   errors={errors}
                />
                <OptionsSelect
@@ -131,16 +157,18 @@ export default function Form({ data, categories = [] }) {
                   errors={errors}
                />
                <InputText
-                  label="Alamat"
-                  name="alamat"
-                  value={form?.alamat}
+                  label="Harga"
+                  name="harga"
+                  type="number"
+                  value={form?.harga}
                   setValue={setForm}
                   errors={errors}
                />
                <InputText
-                  label="Koordinat"
-                  name="koordinat"
-                  value={form?.koordinat}
+                  label="Stok"
+                  name="stock"
+                  type="number"
+                  value={form?.stock}
                   setValue={setForm}
                   errors={errors}
                />
@@ -171,11 +199,11 @@ export default function Form({ data, categories = [] }) {
          const result = await action(form);
 
          if (result.success) {
-            toastAlert("success", "Destinasi berhasil disimpan.");
-            navigate("/destinasi");
+            toastAlert("success", "produk berhasil disimpan.");
+            navigate("/produk");
          } else {
             setErrors(result.errors || {});
-            toastAlert("error", "Destinasi gagal disimpan.");
+            toastAlert("error", "produk gagal disimpan.");
             console.log("Errors:", result.errors);
          }
       } catch (error) {

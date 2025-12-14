@@ -15,7 +15,7 @@ const ImageUpload = ({
    name,
    setValue,
    multiple = false,
-   folder = `${strToUnderscore(SITE_NAME)}/destinations`,
+   folder = `${strToUnderscore(SITE_NAME)}/product`,
    maxFiles = 10,
    onDeleteFile,
    maxWidth = 1200,

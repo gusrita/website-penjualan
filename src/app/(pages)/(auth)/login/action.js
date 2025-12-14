@@ -3,7 +3,7 @@ import bcrypt from "bcrypt";
 import { createSession, deleteSession } from "@/lib/session";
 import prisma from "@/lib/prisma";
 import { Schema } from "./schema";
-import { errorResponse, successResponse } from "@/lib/response";
+import { errorResponse } from "@/lib/response";
 import { redirect } from "next/navigation";
 
 export async function action(formData) {

@@ -47,10 +47,10 @@ export default function Header() {
             </Link>
             <div className="flex gap-3 items-center">
                <Link
-                  href="/destinasi"
+                  href="/produk"
                   className={cn(
                      buttonVariants({ variant: "ghost" }),
-                     pathname.startsWith("/destinasi") &&
+                     pathname.startsWith("/produk") &&
                         "text-black dark:text-white bg-primary/50"
                   )}
                >

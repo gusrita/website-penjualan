@@ -3,7 +3,7 @@ import EmptyData from "@/components/empty-data";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
-import { EditDestinasi } from "@/components/button/form-destinasi";
+import { EditProduk } from "@/components/button/form-produk";
 
 export default function Data({ query }) {
    const { data, meta } = query;
@@ -15,10 +15,10 @@ export default function Data({ query }) {
          )}
       >
          {data?.length > 0 ? (
-            data?.map((item, i) => <DestinationList data={item} key={i} />)
+            data?.map((item, i) => <List data={item} key={i} />)
          ) : (
             <EmptyData
-               title={`Data destinasi ${
+               title={`Data Produk ${
                   meta?.search ? `"${meta?.search}"` : ""
                } tidak ditemukan`}
             />
@@ -27,12 +27,12 @@ export default function Data({ query }) {
    );
 }
 
-function DestinationList({ data }) {
+function List({ data }) {
    return (
       <div className="flex flex-col bg-card rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden border border-card">
          {/* Image Section */}
          <Link
-            href={`/destinasi/${data.id}/preview`}
+            href={`/produk/${data.id}/preview`}
             className="relative h-48 w-full bg-gray-200"
          >
             {data.images?.[0] ? (
@@ -103,7 +103,7 @@ function DestinationList({ data }) {
             {/* Edit Button */}
             <div className="flex justify-between items-center pt-3 border-t border-gray-100">
                <span className="text-xs text-gray-500">Klik untuk preview</span>
-               <EditDestinasi id={data.id} />
+               <EditProduk id={data.id} />
             </div>
          </div>
       </div>

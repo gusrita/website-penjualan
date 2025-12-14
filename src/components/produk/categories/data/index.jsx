@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Destination } from "./destination";
+import { Produk } from "./produk";
 
 export default function Data({ query }) {
    const { data = [] } = query;
@@ -14,13 +14,13 @@ export default function Data({ query }) {
                      <div className="h-2 border-b-2"></div>
                   </div>
                   <Link
-                     href={`/destinasi?kategori=${dt.slug}`}
+                     href={`/produk?kategori=${dt.slug}`}
                      className="underline text-xs"
                   >
                      See All
                   </Link>
                </div>
-               <Destination kategoriSlug={dt.slug} />
+               <Produk kategoriSlug={dt.slug} />
             </div>
          ))}
       </div>

@@ -1,7 +1,7 @@
 "use server";
 import { errorResponse, successResponse } from "@/lib/response";
 import prisma from "@/lib/prisma";
-import { slugify } from "@/lib/utils";
+import { generateKodeProduk, slugify } from "@/lib/utils";
 import { Schema } from "./schema";
 
 export async function action(formData) {
@@ -13,7 +13,8 @@ export async function action(formData) {
          return errorResponse(parsed.error.flatten().fieldErrors);
       }
 
-      const { id, images, kategori, ...input } = parsed.data;
+      const { id, images, kategori, satuan, harga, stock, ...input } =
+         parsed.data;
 
       // Format images
       const formattedImages = images.map((img) => ({
@@ -26,7 +27,7 @@ export async function action(formData) {
          if (id) {
             // 1. Ambil images yang ada
             const existingImages = await tx.image.findMany({
-               where: { destinasiId: id },
+               where: { produkId: id },
                select: { fileId: true },
             });
 
@@ -43,7 +44,7 @@ export async function action(formData) {
                await tx.image.deleteMany({
                   where: {
                      fileId: { in: toDelete },
-                     destinasiId: id,
+                     produkId: id,
                   },
                });
             }
@@ -53,13 +54,15 @@ export async function action(formData) {
                (img) => !existingFileIds.includes(img.fileId)
             );
 
-            // 5. Update destinasi
-            const data = await tx.destinasi.update({
+            // 5. Update produk
+            const data = await tx.produk.update({
                where: { id },
                data: {
                   ...input,
-                  slug: slugify(input.nama),
+                  harga: Number(harga),
+                  stock: Number(stock),
                   kategori: { connect: { slug: kategori } },
+                  satuan: { connect: { id: satuan } },
                   images: {
                      create: toCreate,
                   },
@@ -67,20 +70,24 @@ export async function action(formData) {
                include: {
                   images: true,
                   kategori: true,
+                  satuan: true,
                },
             });
 
             return successResponse({
                data,
-               message: "Destinasi berhasil diperbarui",
+               message: "produk berhasil diperbarui",
             });
          } else {
             // CREATE baru
-            const data = await tx.destinasi.create({
+            const data = await tx.produk.create({
                data: {
                   ...input,
-                  slug: slugify(input.nama),
+                  kode: generateKodeProduk(),
+                  harga: Number(harga),
+                  stock: Number(stock),
                   kategori: { connect: { slug: kategori } },
+                  satuan: { connect: { id: satuan } },
                   images: {
                      create: formattedImages,
                   },
@@ -88,17 +95,18 @@ export async function action(formData) {
                include: {
                   images: true,
                   kategori: true,
+                  satuan: true,
                },
             });
 
             return successResponse({
                data,
-               message: "Destinasi berhasil dibuat",
+               message: "produk berhasil dibuat",
             });
          }
       });
    } catch (error) {
-      console.error("Error in destination action:", error);
+      console.error("Error in product action:", error);
       return errorResponse("Terjadi kesalahan pada server.");
    }
 }

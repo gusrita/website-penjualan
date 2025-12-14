@@ -4,11 +4,12 @@ import { requiredField } from "@/lib/validator";
 export const Schema = z.object({
    id: z.string().optional().default(""),
    nama: requiredField("Nama"),
-   slug: z.string().optional(),
+   kode: z.string().optional(),
    deskripsi: requiredField("Deskripsi"),
-   alamat: requiredField("Alamat Lengkap"),
-   koordinat: requiredField("Koordinat"),
+   harga: requiredField("Harga"),
+   stock: z.string().optional().default(0),
    kategori: requiredField("Kategori"),
+   satuan: requiredField("Satuan"),
 
    images: z
       .any()

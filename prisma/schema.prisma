@@ -42,43 +42,67 @@ model Kategori {
    createdAt DateTime @default(now())
    updatedAt DateTime @updatedAt
 
-   destinasi Destinasi[]
+   produk Produk[]
 }
 
-model Destinasi {
+model Satuan {
+   id        String   @id @default(cuid())
+   nama      String
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+
+   produk Produk[]
+}
+
+model Produk {
    id           String   @id @default(cuid())
    nama         String
-   slug         String   @unique
+   kode         String   @unique
    deskripsi    String?
-   alamat       String?
-   koordinat    String?
-   view         Int      @default(0)
+   stock        Int      @default(0)
+   harga        Int      @default(0)
    images       Image[]
-   reviews      Review[]
    kategori     Kategori @relation(fields: [kategoriSlug], references: [slug])
    kategoriSlug String
+   satuan       Satuan   @relation(fields: [satuanId], references: [id])
+   satuanId     String
    createdAt    DateTime @default(now())
    updatedAt    DateTime @updatedAt
+
+   detailTransaksi DetailTransaksi[]
 }
 
 model Image {
-   id          String     @id @default(cuid())
-   imageUrl    String
-   fileId      String     @unique
-   destinasi   Destinasi? @relation(fields: [destinasiId], references: [id])
-   destinasiId String?
-   createdAt   DateTime   @default(now())
+   id        String   @id @default(cuid())
+   imageUrl  String
+   fileId    String   @unique
+   produk    Produk?  @relation(fields: [produkId], references: [id])
+   produkId  String?
+   createdAt DateTime @default(now())
 }
 
-model Review {
-   id          String    @id @default(cuid())
-   nama        String?
-   komentar    String?
-   email       String
-   destinasi   Destinasi @relation(fields: [destinasiId], references: [id])
-   destinasiId String
-   approve     Boolean   @default(false)
-   createdAt   DateTime  @default(now())
+model Transaksi {
+   id         String  @id @default(cuid())
+   invoice    String?
+   total      Int     @default(0)
+   diskon     Int     @default(0)
+   grandTotal Int     @default(0)
+
+   items DetailTransaksi[]
+
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+}
+
+model DetailTransaksi {
+   id          String     @id @default(cuid())
+   transaksiId String
+   transaksi   Transaksi? @relation(fields: [transaksiId], references: [id])
+   kuantitas   Int        @default(0)
+   harga       Int        @default(0)
+   subtotal    Int        @default(0)
+   produk      Produk?    @relation(fields: [produkId], references: [id])
+   produkId    String?
 }
 
 enum Role {
