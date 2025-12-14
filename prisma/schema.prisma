@@ -1,0 +1,87 @@
+generator client {
+   provider = "prisma-client-js"
+}
+
+datasource db {
+   provider  = "postgresql"
+   url       = env("DATABASE_URL")
+   directUrl = env("DIRECT_URL")
+}
+
+model User {
+   id           String        @id @default(cuid())
+   name         String
+   email        String        @unique
+   password     String
+   authSessions AuthSession[]
+   role         Role          @default(ADMIN)
+   createdAt    DateTime      @default(now())
+}
+
+model AuthSession {
+   id         String    @id @default(cuid())
+   userId     String
+   token      String    @db.Text
+   expiresAt  DateTime
+   lastUsedAt DateTime? @default(now())
+   revoked    Boolean   @default(false)
+   revokedAt  DateTime?
+
+   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+
+   @@index([userId])
+}
+
+model Kategori {
+   id        String   @id @default(cuid())
+   nama      String
+   slug      String   @unique
+   deskripsi String?
+   createdAt DateTime @default(now())
+   updatedAt DateTime @updatedAt
+
+   destinasi Destinasi[]
+}
+
+model Destinasi {
+   id           String   @id @default(cuid())
+   nama         String
+   slug         String   @unique
+   deskripsi    String?
+   alamat       String?
+   koordinat    String?
+   view         Int      @default(0)
+   images       Image[]
+   reviews      Review[]
+   kategori     Kategori @relation(fields: [kategoriSlug], references: [slug])
+   kategoriSlug String
+   createdAt    DateTime @default(now())
+   updatedAt    DateTime @updatedAt
+}
+
+model Image {
+   id          String     @id @default(cuid())
+   imageUrl    String
+   fileId      String     @unique
+   destinasi   Destinasi? @relation(fields: [destinasiId], references: [id])
+   destinasiId String?
+   createdAt   DateTime   @default(now())
+}
+
+model Review {
+   id          String    @id @default(cuid())
+   nama        String?
+   komentar    String?
+   email       String
+   destinasi   Destinasi @relation(fields: [destinasiId], references: [id])
+   destinasiId String
+   approve     Boolean   @default(false)
+   createdAt   DateTime  @default(now())
+}
+
+enum Role {
+   ADMIN
+   USER
+}
