@@ -116,7 +116,7 @@ export function Data({ query }) {
                            }`}
                         />
                         <div
-                           className={`absolute bottom-10 left-0 right-0 max-w-6xl w-full mx-auto p-6 text-white transition-all duration-1000 transform ${
+                           className={`absolute bottom-10 left-0 right-0 max-w-7xl w-full mx-auto p-6 text-white transition-all duration-1000 transform ${
                               isAnimating
                                  ? direction === "next"
                                     ? "translate-y-100 opacity-0"

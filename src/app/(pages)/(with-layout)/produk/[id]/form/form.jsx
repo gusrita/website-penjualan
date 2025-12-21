@@ -98,8 +98,6 @@ export default function Form({ data, categories = [], satuan = [] }) {
       navigate("/produk");
    };
 
-   console.log({ data, form });
-
    return (
       <form onSubmit={handleSubmit} className="space-y-6 relative">
          <LoaderSpinner show={loading} />

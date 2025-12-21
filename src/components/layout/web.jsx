@@ -15,7 +15,7 @@ export default function WebLayout({ user, children }) {
       <div className="flex flex-col h-full flex-1 min-h-screen">
          <Header user={user} />
          <main className="pt-6 flex-1 pb-10">{children}</main>
-         <Footer />
+         {/* <Footer /> */}
       </div>
    );
 }

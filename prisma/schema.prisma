@@ -84,6 +84,10 @@ model Image {
 model Transaksi {
    id         String  @id @default(cuid())
    invoice    String?
+   pelangan   String?
+   tipe       String?
+   keterangan String?
+   status     String? @default("selesai")
    total      Int     @default(0)
    diskon     Int     @default(0)
    grandTotal Int     @default(0)

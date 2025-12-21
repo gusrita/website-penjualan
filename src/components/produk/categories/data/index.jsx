@@ -5,7 +5,7 @@ export default function Data({ query }) {
    const { data = [] } = query;
 
    return (
-      <div className="max-w-6xl w-full mx-auto space-y-8 my-8 p-4">
+      <div className="max-w-7xl w-full mx-auto space-y-8 my-8 p-4">
          {data.map((dt, i) => (
             <div key={i} className="space-y-4">
                <div className="flex justify-between gap-4 items-center">

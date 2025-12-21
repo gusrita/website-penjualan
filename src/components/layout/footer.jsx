@@ -11,7 +11,7 @@ export default function Footer() {
          {/* Decorative elements */}
          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-600 via-amber-300 to-red-800"></div>
 
-         <div className="max-w-6xl w-full mx-auto px-4 py-12 relative z-10">
+         <div className="max-w-7xl w-full mx-auto px-4 py-12 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                {/* Brand Column */}
                <div className="lg:col-span-5">

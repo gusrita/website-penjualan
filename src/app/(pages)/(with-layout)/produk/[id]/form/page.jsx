@@ -36,7 +36,7 @@ export default async function Page({ params }) {
    }
 
    return (
-      <div className="w-full mx-auto max-w-6xl space-y-6 p-4">
+      <div className="w-full mx-auto max-w-7xl space-y-6 p-4">
          <h1 className="text-xl font-semibold">
             {id == "new" ? "Tambah" : "Edit"} Produk
          </h1>

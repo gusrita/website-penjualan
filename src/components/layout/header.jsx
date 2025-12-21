@@ -36,7 +36,7 @@ export default function Header() {
                : "bg-transparent"
          )}
       >
-         <div className="flex justify-between gap-4 max-w-6xl mx-auto items-center px-4 py-5">
+         <div className="flex justify-between gap-4 max-w-7xl mx-auto items-center px-4 py-5">
             <Link
                href="/"
                className={cn(
@@ -54,7 +54,18 @@ export default function Header() {
                         "text-black dark:text-white bg-primary/50"
                   )}
                >
-                  <MapPin className="size-4" /> Explore
+                  Produk
+               </Link>
+               <Link
+                  href="/penjualan"
+                  className={cn(
+                     buttonVariants({ variant: "ghost" }),
+                     pathname.startsWith("/produk") &&
+                        "text-black dark:text-white bg-primary/50"
+                  )}
+               >
+                  {" "}
+                  Penjualan
                </Link>
                <ToggleTheme />
                {isLoading ? (
