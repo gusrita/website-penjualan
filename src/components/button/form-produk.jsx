@@ -32,13 +32,18 @@ export function EditProduk({ id }) {
    );
 }
 
-export function HapusProduk() {
+export function HapusProduk({ onClick, disabled }) {
    const { isLoggedIn } = useAuthStore();
 
    if (!isLoggedIn) return null;
 
    return (
-      <Button variant="destructive" size="icon">
+      <Button
+         variant="destructive"
+         size="icon"
+         onClick={onClick}
+         disabled={disabled}
+      >
          <TrashIcon className="size-4" />
       </Button>
    );

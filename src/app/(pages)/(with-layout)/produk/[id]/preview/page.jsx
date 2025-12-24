@@ -1,12 +1,9 @@
 import { EditProduk } from "@/components/button/form-produk";
-import MapEmbed from "@/components/map";
 import { getProduk, getProdukById } from "@/lib/query";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getProdukMetadata } from "@/lib/metadata";
-import FormKomentar from "./form-komentar";
-import { format } from "date-fns";
 import { numberFormat } from "@/lib/formater";
 
 export async function generateMetadata({ params }) {

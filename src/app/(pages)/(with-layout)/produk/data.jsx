@@ -3,7 +3,7 @@ import EmptyData from "@/components/empty-data";
 import { cn, formatCurrency } from "@/lib/utils";
 import Link from "next/link";
 import Image from "next/image";
-import { EditProduk } from "@/components/button/form-produk";
+import { EditProduk, HapusProduk } from "@/components/button/form-produk";
 import { Trash2, Package, Tag, Layers, AlertCircle } from "lucide-react";
 import { useState } from "react";
 import { toastAlert } from "@/lib/utils";
@@ -283,24 +283,10 @@ function List({ data }) {
                         </Button>
                      </div>
                   ) : (
-                     <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-red-600 hover:text-red-800 hover:bg-red-50"
+                     <HapusProduk
                         onClick={() => setShowDeleteConfirm(true)}
                         disabled={data._count?.detailTransaksi > 0}
-                        title={
-                           data._count?.detailTransaksi > 0
-                              ? "Produk memiliki transaksi, tidak dapat dihapus"
-                              : "Hapus produk"
-                        }
-                     >
-                        {data._count?.detailTransaksi > 0 ? (
-                           <AlertCircle className="h-4 w-4" />
-                        ) : (
-                           <Trash2 className="h-4 w-4" />
-                        )}
-                     </Button>
+                     />
                   )}
                </div>
             </div>
@@ -309,7 +295,7 @@ function List({ data }) {
             {data._count?.detailTransaksi > 0 && (
                <div className="mt-2 p-2 bg-yellow-50 border border-yellow-100 rounded text-xs text-yellow-700">
                   <div className="flex items-center">
-                     <AlertCircle className="h-3 w-3 mr-1 flex-shrink-0" />
+                     <AlertCircle className="h-3 w-3 mr-1 shrink-0" />
                      <span>
                         Produk ini memiliki {data._count.detailTransaksi}{" "}
                         transaksi
