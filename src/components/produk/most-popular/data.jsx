@@ -174,8 +174,8 @@ export function Data({ query }) {
                      }}
                      className={`transition-all duration-1000 ${
                         index === currentIndex
-                           ? "w-6 bg-white"
-                           : "w-3 bg-white/50 hover:bg-white/70"
+                           ? "w-6 bg-card"
+                           : "w-3 bg-card/50 hover:bg-card/70"
                      } h-3 rounded-full`}
                      aria-label={`Go to slide ${index + 1}`}
                   />

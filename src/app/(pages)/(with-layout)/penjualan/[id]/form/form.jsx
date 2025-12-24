@@ -279,7 +279,7 @@ export default function FormPenjualan({
          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Kolom kiri: Input pelanggan dan pencarian produk */}
             <div className="lg:col-span-1 space-y-6">
-               <div className="bg-white p-4 rounded-lg shadow space-y-4">
+               <div className="bg-card p-4 rounded-lg shadow space-y-4">
                   <h3 className="font-semibold text-lg">Informasi Transaksi</h3>
 
                   {/* Input hidden untuk ID di mode edit */}
@@ -307,7 +307,7 @@ export default function FormPenjualan({
                   />
                </div>
 
-               <div className="bg-white p-4 rounded-lg shadow space-y-4">
+               <div className="bg-card p-4 rounded-lg shadow space-y-4">
                   <h3 className="font-semibold text-lg">Tambah Produk</h3>
 
                   <div className="relative">
@@ -362,7 +362,7 @@ export default function FormPenjualan({
 
             {/* Kolom kanan: Daftar item dan ringkasan */}
             <div className="lg:col-span-2 space-y-6">
-               <div className="bg-white p-4 rounded-lg shadow">
+               <div className="bg-card p-4 rounded-lg shadow">
                   <div className="flex justify-between items-center mb-4">
                      <h3 className="font-semibold text-lg">Daftar Produk</h3>
                      {form.items.length > 0 && (
@@ -478,7 +478,7 @@ export default function FormPenjualan({
                   )}
                </div>
 
-               <div className="bg-white p-4 rounded-lg shadow">
+               <div className="bg-card p-4 rounded-lg shadow">
                   <h3 className="font-semibold text-lg mb-4">
                      Ringkasan Transaksi
                   </h3>

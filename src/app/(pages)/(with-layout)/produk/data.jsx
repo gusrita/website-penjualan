@@ -142,7 +142,7 @@ function List({ data }) {
    };
 
    return (
-      <div className="flex flex-col bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-200 hover:border-gray-300">
+      <div className="flex flex-col bg-card rounded-lg shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden border border-gray-200 hover:border-gray-300">
          {/* Header with Kode */}
          <div className="bg-gray-50 px-4 py-2 border-b border-gray-200">
             <div className="flex justify-between items-center">

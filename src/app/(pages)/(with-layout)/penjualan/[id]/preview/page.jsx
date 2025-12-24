@@ -131,7 +131,7 @@ export default async function Page({ params }) {
 
                {/* Additional Information */}
                {(data.fasilitas || data.harga || data.jam_operasional) && (
-                  <section className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                  <section className="bg-card rounded-2xl p-6 shadow-sm border border-gray-100">
                      <h2 className="text-xl font-semibold text-gray-900 mb-4">
                         Informasi Tambahan
                      </h2>

@@ -60,11 +60,10 @@ export default function Header() {
                   href="/penjualan"
                   className={cn(
                      buttonVariants({ variant: "ghost" }),
-                     pathname.startsWith("/produk") &&
+                     pathname.startsWith("/penjualan") &&
                         "text-black dark:text-white bg-primary/50"
                   )}
                >
-                  {" "}
                   Penjualan
                </Link>
                <ToggleTheme />

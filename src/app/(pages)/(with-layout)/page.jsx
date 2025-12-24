@@ -1,17 +1,12 @@
-// app/page.tsx - Halaman Home/Public Landing Page
 import Link from "next/link";
 import {
    ShoppingCart,
    BarChart3,
-   Users,
    Shield,
    Zap,
-   Clock,
    Smartphone,
    Cloud,
    Package,
-   TrendingUp,
-   CheckCircle,
    ArrowRight,
 } from "lucide-react";
 
@@ -71,63 +66,11 @@ export default function HomePage() {
    ];
 
    return (
-      <div className="min-h-screen bg-linear-to-b from-gray-50 to-white">
-         {/* Navigation */}
-         {/* <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b">
-            <div className="container mx-auto px-4 py-4">
-               <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                     <div className="bg-blue-600 p-2 rounded-lg">
-                        <ShoppingCart className="h-6 w-6 text-white" />
-                     </div>
-                     <span className="text-xl font-bold text-gray-900">
-                        ShopFlow
-                     </span>
-                  </div>
-
-                  <div className="hidden md:flex items-center space-x-8">
-                     <Link
-                        href="#features"
-                        className="text-gray-600 hover:text-blue-600 transition"
-                     >
-                        Fitur
-                     </Link>
-                     <Link
-                        href="#testimonials"
-                        className="text-gray-600 hover:text-blue-600 transition"
-                     >
-                        Testimoni
-                     </Link>
-                     <Link
-                        href="#pricing"
-                        className="text-gray-600 hover:text-blue-600 transition"
-                     >
-                        Harga
-                     </Link>
-                  </div>
-
-                  <div className="flex items-center space-x-4">
-                     <Link
-                        href="/login"
-                        className="px-4 py-2 text-blue-600 hover:text-blue-700 transition"
-                     >
-                        Masuk
-                     </Link>
-                     <Link
-                        href="/dashboard"
-                        className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-sm"
-                     >
-                        Dashboard
-                     </Link>
-                  </div>
-               </div>
-            </div>
-         </nav> */}
-
+      <div className="min-h-screen bg-linear-to-b from-background to-foreground/10">
          {/* Hero Section */}
          <section className="container mx-auto px-4 py-16 md:py-24">
             <div className="max-w-4xl mx-auto text-center">
-               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+               <h1 className="text-4xl md:text-6xl font-bold text-foreground.80 mb-6">
                   Kelola Penjualan Toko
                   <span className="block text-blue-600">
                      Lebih Mudah & Efisien
@@ -147,7 +90,7 @@ export default function HomePage() {
                   </Link>
                   <Link
                      href="#demo"
-                     className="inline-flex items-center justify-center px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg border border-blue-200 hover:bg-blue-50 transition"
+                     className="inline-flex items-center justify-center px-8 py-3 bg-card text-blue-600 font-semibold rounded-lg border border-blue-200 hover:bg-blue-50 transition"
                   >
                      <Zap className="mr-2 h-5 w-5" />
                      Lihat Demo
@@ -159,7 +102,7 @@ export default function HomePage() {
          {/* Features Section */}
          <section id="features" className="container mx-auto px-4 py-16">
             <div className="text-center mb-12">
-               <h2 className="text-3xl font-bold text-gray-900 mb-4">
+               <h2 className="text-3xl font-bold text-foreground/80 mb-4">
                   Fitur Unggulan
                </h2>
                <p className="text-gray-600 max-w-2xl mx-auto">
@@ -172,12 +115,12 @@ export default function HomePage() {
                {features.map((feature, index) => (
                   <div
                      key={index}
-                     className="bg-white p-6 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all"
+                     className="bg-card p-6 rounded-xl border border-foreground/5 hover:border-blue-300 hover:shadow-lg transition-all"
                   >
-                     <div className="bg-blue-100 p-3 rounded-lg w-fit mb-4">
+                     <div className="bg-foreground/10 p-3 rounded-lg w-fit mb-4">
                         <div className="text-blue-600">{feature.icon}</div>
                      </div>
-                     <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                     <h3 className="text-lg font-semibold text-foreground/70 mb-2">
                         {feature.title}
                      </h3>
                      <p className="text-gray-600">{feature.description}</p>
@@ -187,32 +130,34 @@ export default function HomePage() {
          </section>
 
          {/* Stats Section */}
-         <section className="bg-blue-50 py-16">
+         <section className="bg-foreground/20 py-16">
             <div className="container mx-auto px-4">
                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                   <div className="text-center">
                      <div className="text-3xl font-bold text-blue-600 mb-2">
                         500+
                      </div>
-                     <div className="text-gray-700">Toko Terdaftar</div>
+                     <div className="text-foreground/60">Toko Terdaftar</div>
                   </div>
                   <div className="text-center">
                      <div className="text-3xl font-bold text-blue-600 mb-2">
                         45%
                      </div>
-                     <div className="text-gray-700">Peningkatan Efisiensi</div>
+                     <div className="text-foreground/60">
+                        Peningkatan Efisiensi
+                     </div>
                   </div>
                   <div className="text-center">
                      <div className="text-3xl font-bold text-blue-600 mb-2">
                         99.9%
                      </div>
-                     <div className="text-gray-700">Uptime Sistem</div>
+                     <div className="text-foreground/60">Uptime Sistem</div>
                   </div>
                   <div className="text-center">
                      <div className="text-3xl font-bold text-blue-600 mb-2">
                         24/7
                      </div>
-                     <div className="text-gray-700">Support Teknis</div>
+                     <div className="text-foreground/60">Support Teknis</div>
                   </div>
                </div>
             </div>
@@ -221,7 +166,7 @@ export default function HomePage() {
          {/* Testimonials */}
          <section id="testimonials" className="container mx-auto px-4 py-16">
             <div className="text-center mb-12">
-               <h2 className="text-3xl font-bold text-gray-900 mb-4">
+               <h2 className="text-3xl font-bold text-foreground/80 mb-4">
                   Dipercaya Pemilik Toko
                </h2>
             </div>
@@ -230,7 +175,7 @@ export default function HomePage() {
                {testimonials.map((testimonial, index) => (
                   <div
                      key={index}
-                     className="bg-white p-6 rounded-xl border border-gray-200"
+                     className="bg-card p-6 rounded-xl border border-foreground/5"
                   >
                      <div className="flex items-center mb-4">
                         {[...Array(testimonial.rating)].map((_, i) => (
@@ -244,11 +189,11 @@ export default function HomePage() {
                            </svg>
                         ))}
                      </div>
-                     <p className="text-gray-700 mb-4 italic">
+                     <p className="text-foreground/60 mb-4 italic">
                         {testimonial.text}
                      </p>
                      <div>
-                        <div className="font-semibold text-gray-900">
+                        <div className="font-semibold text-foreground/80">
                            {testimonial.name}
                         </div>
                         <div className="text-sm text-gray-600">
@@ -273,13 +218,13 @@ export default function HomePage() {
                <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
                      href="/register"
-                     className="px-8 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition"
+                     className="px-8 py-3 bg-card text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition"
                   >
                      Mulai Sekarang - Gratis 14 Hari!
                   </Link>
                   <Link
                      href="/demo"
-                     className="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition"
+                     className="px-8 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-card/10 transition"
                   >
                      Jadwalkan Demo
                   </Link>
@@ -288,7 +233,7 @@ export default function HomePage() {
          </section>
 
          {/* Footer */}
-         <footer className="bg-gray-900 text-white py-12">
+         <footer className="bg-foregtext-foreground/80 text-white py-12">
             <div className="container mx-auto px-4">
                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                   <div>

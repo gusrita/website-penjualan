@@ -50,7 +50,7 @@ const FilterModal = ({ isOpen, onClose, onApply, filters }) => {
 
    return (
       <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-         <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
+         <div className="bg-card rounded-lg shadow-xl w-full max-w-md">
             <div className="p-6">
                <h3 className="text-lg font-semibold text-gray-900 mb-4">
                   Filter Laporan
@@ -516,7 +516,7 @@ export default function Data({ query }) {
          {data?.length > 0 ? (
             <div className="grid grid-cols-1 gap-4">
                {/* Header with Report Controls */}
-               <div className="bg-white rounded-lg border shadow-sm p-4">
+               <div className="bg-card rounded-lg border shadow-sm p-4">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                      <div>
                         <h2 className="text-lg font-semibold text-gray-900">
@@ -672,7 +672,7 @@ export default function Data({ query }) {
                </div>
 
                {/* Transactions List */}
-               <div className="bg-white rounded-lg border shadow-sm overflow-hidden print:shadow-none">
+               <div className="bg-card rounded-lg border shadow-sm overflow-hidden print:shadow-none">
                   <div className="overflow-x-auto">
                      <table className="w-full">
                         <thead className="bg-gray-50">
@@ -706,7 +706,7 @@ export default function Data({ query }) {
                               </th>
                            </tr>
                         </thead>
-                        <tbody className="bg-white divide-y divide-gray-200">
+                        <tbody className="bg-card divide-y divide-gray-200">
                            {filteredData.map((item, i) => (
                               <List
                                  data={item}
@@ -1171,7 +1171,7 @@ function MobileCard({ data, onGenerateReceipt }) {
 
    return (
       <div
-         className={`bg-white rounded-lg border shadow-sm p-4 hover:shadow-md transition-shadow duration-300 ${
+         className={`bg-card rounded-lg border shadow-sm p-4 hover:shadow-md transition-shadow duration-300 ${
             data.status === "dibatalkan" ? "bg-gray-50 opacity-75" : ""
          }`}
       >
